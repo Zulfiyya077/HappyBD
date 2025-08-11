@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Ad Günü Təbriki</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background shapes -->
+    <div class="bg-shape">🎂</div>
+    <div class="bg-shape">🎂</div>
+    <div class="bg-shape">🎁</div>
+
+
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="screen welcome active" id="welcomeScreen">
+            <div class="big-icon">🎉</div>
+            <h1 class="main-title">Ad Günü Təbriki</h1>
+            <button class="btn primary" onclick="showNameInput()">
+                Başla ✨
+            </button>
+        </div>
+
+        <!-- Name Input Screen -->
+        <div class="screen name-input" id="nameInputScreen">
+            <div class="big-icon">✍️</div>
+            <h2 class="screen-title">Adınızı qeyd edin</h2>
+            <p class="subtitle">Sizə uyğun təbrik kartlarını görmək üçün adınızı yazın</p>
+            <div class="input-area">
+                <input type="text" id="nameInput" placeholder="Adınızı daxil edin..." maxlength="50">
+            </div>
+            <button class="btn secondary" id="continueBtn" onclick="proceedToCards()" disabled>
+                Davam Et 🎈
+            </button>
+        </div>
+
+        <!-- Card Selection Screen -->
+        <div class="screen card-selection" id="cardSelection">
+            <h2 class="screen-title white"><span id="userNameDisplay"></span>, təbrik kartınızı seçin</h2>
+            <div class="cards">
+                <div class="card html" onclick="selectCard(1)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon">🌐</div>
+                            <div class="card-title">HTML Təbrik</div>
+                            <div class="card-desc">&lt;birthday&gt; element!</div>
+                        </div>
+                        <div class="card-back">
+                            <h3>🌐 HTML5 Birthday</h3>
+                            <p>&lt;!DOCTYPE html&gt;<br />&lt;birthday&gt;<br />&nbsp;&nbsp;&lt;h1&gt;Happy
+                                Birthday!&lt;/h1&gt;<br />&nbsp;&nbsp;&lt;p class="age"&gt;Version updated successfully!
+                                🎂&lt;/p&gt;<br />&nbsp;&nbsp;&lt;meta name="happiness"
+                                content="100%"&gt;<br />&lt;/birthday&gt;<br />Semantic markup kimi mükəmməl
+                                strukturlu bir yaş! W3C standartlarına uyğun celebration! 🚀</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card css" onclick="selectCard(2)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon">🎨</div>
+                            <div class="card-title">CSS Təbrik</div>
+                            <div class="card-desc">Style your happiness!</div>
+                        </div>
+                        <div class="card-back">
+                            <h3>🎨 CSS3 Birthday</h3>
+                            <p>.birthday {<br />&nbsp;&nbsp;happiness: 100% !important;<br />&nbsp;&nbsp;animation:
+                                party 365.25s infinite;<br />&nbsp;&nbsp;transform: scale(1.1)
+                                rotateY(360deg);<br />&nbsp;&nbsp;background: linear-gradient(to-right, joy,
+                                success);<br />&nbsp;&nbsp;box-shadow: 0 0 50px
+                                rgba(255,215,0,0.8);<br />}<br />@keyframes life { from {good} to {better}
+                                }<br />Flexbox kimi flexible qal, Grid kimi organized ol! 🌈✨</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card javascript" onclick="selectCard(3)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon">⚡</div>
+                            <div class="card-title">JavaScript Təbrik</div>
+                            <div class="card-desc">Interactive celebration!</div>
+                        </div>
+                        <div class="card-back">
+                            <h3>⚡ ES2025 Birthday</h3>
+                            <p>const birthday = new Date();<br />let age = age + 1;<br />const wishes = ['success',
+                                'joy', 'code'];<br />async function celebrate() {&nbsp;&nbsp;const happiness
+                                = await Promise.all(<br />&nbsp;&nbsp;&nbsp;&nbsp;wishes.map(wish =>
+                                achieve(wish))<br />&nbsp;&nbsp;);<br />&nbsp;&nbsp;return happiness.reduce((a,b) =>
+                                a*b);}<br />console.log('🎉 Callback hell-dən çıxb Promise paradise-a xoş
+                                gəldin!'); 🚀</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card react" onclick="selectCard(4)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon">⚛️</div>
+                            <div class="card-title">React Təbrik</div>
+                            <div class="card-desc">Component-based joy!</div>
+                        </div>
+                        <div class="card-back">
+                            <h3>⚛️ React 18 Təbrik</h3>
+                            <p>import { useState, useEffect, useMemo } from 'react';<br />function
+                                BirthdayComponent() {<br />&nbsp;&nbsp;const [age, setAge] = useState(age +
+                                1);<br />&nbsp;&nbsp;const [joy, setJoy] =
+                                useState(Infinity);<br />&nbsp;&nbsp;useEffect(() =>
+                                {<br />&nbsp;&nbsp;&nbsp;&nbsp;celebrate();<br />&nbsp;&nbsp;&nbsp;&nbsp;return () =>
+                                keepSmiling();<br />&nbsp;&nbsp;}, [birthday]);<br />&nbsp;&nbsp;return
+                                &lt;Happiness level={joy} /&gt;;}<br />Virtual DOM kimi virtual problems
+                                yox, real success! 🎉</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card github" onclick="selectCard(5)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon">🐙</div>
+                            <div class="card-title">GitHub Təbrik</div>
+                            <div class="card-desc">Version control your life!</div>
+                        </div>
+                        <div class="card-back">
+                            <h3>🐙 GitHub Pro Birthday</h3>
+                            <p>$ git init life<br />$ git add .<br />$ git commit -m "feat: Added birthday celebration
+                                🎂"<br />$ git tag v2025.0.0<br />$ git push origin main
+                                --force-with-lease<br />🌟 Pull Request: "Merge happiness into main branch"<br />✅
+                                Code review passed by Life Team<br />🚀 Deployed to production!<br />Contribution
+                                streak: 365 days of awesome! Green squares everywhere! 📊</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card reactnative" onclick="selectCard(6)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon">📱</div>
+                            <div class="card-title">React Native Təbrik</div>
+                            <div class="card-desc">Cross-platform happiness!</div>
+                        </div>
+                        <div class="card-back">
+                            <h3>📱 React Native Ad Günü</h3>
+                            <p>import { View, Text, Animated } from 'react-native';<br />&lt;SafeAreaView
+                                style={styles.birthday}&gt;<br />&nbsp;&nbsp;&lt;ScrollView&gt;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Text
+                                style={styles.title}&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ad günün mübarək!
+                                🎉<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Text&gt;&nbsp;&nbsp;&nbsp;&nbsp;&lt;TouchableOpacity
+                                onPress={makeWish}&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Text&gt;Şamları üfür
+                                🕯️&lt;/Text&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;/TouchableOpacity&gt;<br />&nbsp;&nbsp;&lt;/ScrollView&gt;<br />&lt;/SafeAreaView&gt;<br /><br />iOS
+                                və Android-də eyni xoşbəxtlik! Metro bundler kimi sürətli uğur! 📱✨</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Celebration Screen -->
+        <div class="screen celebration" id="celebration">
+            <div class="celebration-icon" id="celebrationIcon">🎂</div>
+            <h1 class="celebration-title" id="celebrationTitle">Ad Günün Mübarək!</h1>
+            <p class="celebration-message" id="celebrationMessage"></p>
+            <button class="btn secondary" onclick="restart()">Yenidən Başla</button>
+        </div>
+    </div>
+
+    <!-- Modal Backdrop -->
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+
+    <!-- Confetti Container -->
+    <div class="confetti" id="confetti"></div>
+    <!-- Music Control Button -->
+<button class="music-control" id="musicControl" onclick="toggleMusic()">
+    🎵
+</button>
+
+<!-- Background Music -->
+<audio id="backgroundMusic" loop>
+    <source src="happy-birthday-334876.mp3" type="audio/mpeg">
+    
+</audio>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
